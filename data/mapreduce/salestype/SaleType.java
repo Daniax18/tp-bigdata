@@ -9,7 +9,6 @@ import org.apache.hadoop.util.GenericOptionsParser;
 import org.apache.hadoop.io.Text;                          
 import org.apache.hadoop.io.DoubleWritable;                   
 
-
 public class SaleType                                         
 {
 	public static void main(String[] args) throws Exception // point d'entrée appelé par « yarn jar »
