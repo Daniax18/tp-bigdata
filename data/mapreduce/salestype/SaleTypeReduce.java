@@ -12,8 +12,9 @@ import java.io.IOException;
 
 
 public class SaleTypeReduce extends Reducer<Text, DoubleWritable, Text, Text> // types : <clé entrée, valeur entrée, clé sortie, valeur sortie>
-{                                           
-  public void reduce(Text key, Iterable<DoubleWritable> values, Context context) throws IOException, InterruptedException 
+{                                
+	@Override           
+  	public void reduce(Text key, Iterable<DoubleWritable> values, Context context) throws IOException, InterruptedException 
 	{
 		Iterator<DoubleWritable> i=values.iterator();          // parcourt tous les 1 reçus pour ce mot
 		double sum=0;                                       

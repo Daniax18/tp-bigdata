@@ -13,8 +13,6 @@ import java.io.IOException;
 
 public class SaleTypeMap extends Mapper<Object, Text, Text, DoubleWritable> 
 {                                                          
-	private static final DoubleWritable ONE=new DoubleWritable(1);
-
 	protected void map(Object key, Text value, Context context) throws IOException, InterruptedException
 	{
 		String line = value.toString();
@@ -25,7 +23,7 @@ public class SaleTypeMap extends Mapper<Object, Text, Text, DoubleWritable>
         if(fields.length == 14)
         {
             String saleType = fields[2]; // Assuming Sale Type is the 3rd field (index 2)
-            double saleAmount = Double.parseDouble(fields[11]); // Total Revenue is the 12th field (index 11)
+            double saleAmount = Double.parseDouble(fields[11].trim()); // Total Revenue is the 12th field (index 11)
             if(saleType != null && !saleType.isEmpty())
             {
                 context.write(new Text(saleType),new DoubleWritable(saleAmount)); // Emit sale type and total revenue as DoubleWritable
