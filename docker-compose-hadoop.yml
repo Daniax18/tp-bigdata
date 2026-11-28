@@ -2,7 +2,7 @@
 # Basé sur le docker-compose officiel de l'image apache/hadoop
 services:                                  # liste des conteneurs du cluster
   namenode:                                # maître HDFS : sait où se trouve chaque bloc de chaque fichier
-    image: apache/hadoop:3.4.1             # image officielle Hadoop (contient Java 11 et javac)
+    image: apache/hadoop:3.4.3             # image officielle Hadoop (contient Java 11 et javac)
     hostname: namenode                     # nom réseau utilisé par fs.defaultFS=hdfs://namenode dans config
     command: ["hdfs", "namenode"]          # démarre le service NameNode
     ports:                                 # ports exposés sur le poste
@@ -15,13 +15,13 @@ services:                                  # liste des conteneurs du cluster
       - ./data:/data                       # notre dossier data visible dans le conteneur sous /data
 
   datanode:                                # travailleur HDFS : stocke physiquement les blocs
-    image: apache/hadoop:3.4.1             # même image pour tous les services
+    image: apache/hadoop:3.4.3               # même image pour tous les services
     command: ["hdfs", "datanode"]          # démarre le service DataNode
     env_file:                              # même configuration que les autres
       - ./config                           # notre fichier de configuration Hadoop
 
   resourcemanager:                         # maître YARN : distribue les ressources (mémoire, CPU) aux jobs
-    image: apache/hadoop:3.4.1             # même image pour tous les services
+    image: apache/hadoop:3.4.3               # même image pour tous les services
     hostname: resourcemanager              # nom réseau utilisé par yarn.resourcemanager.hostname dans config
     command: ["yarn", "resourcemanager"]   # démarre le service ResourceManager
     ports:                                 # ports exposés sur le poste
@@ -30,7 +30,7 @@ services:                                  # liste des conteneurs du cluster
       - ./config                           # notre fichier de configuration Hadoop
 
   nodemanager:                             # travailleur YARN : exécute les tâches map et reduce dans des conteneurs
-    image: apache/hadoop:3.4.1             # même image pour tous les services
+    image: apache/hadoop:3.4.3               # même image pour tous les services
     command: ["yarn", "nodemanager"]       # démarre le service NodeManager
     env_file:                              # même configuration que les autres
       - ./config                           # notre fichier de configuration Hadoop
